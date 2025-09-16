@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <!DOCTYPE html>
+    <html lang="en" dir="ltr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Modern Web App</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+    
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                background: linear-gradient(135deg, #4C1D95 0%, #312E81 15%, #1E1B4B 35%, #0F0A1F 60%, #030014 80%, #000000 100%);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                overflow-x: hidden;
+                transition: all 0.3s ease;
+            }
+    
+            [dir="rtl"] body {
+                font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+            }
+    
+            .navbar {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(40px);
+                -webkit-backdrop-filter: blur(40px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 1rem 0;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+    
+            .nav-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 2rem;
+            }
+    
+            .nav-left {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+    
+            .logo {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                color: rgba(255, 255, 255, 0.95);
+                font-weight: 600;
+                font-size: 1.25rem;
+            }
+    
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                background: linear-gradient(135deg, #8B5CF6, #A855F7);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+            }
+    
+            .nav-tabs {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+    
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+    
+            .language-toggle {
+                padding: 0.5rem 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.1);
+                color: rgba(255, 255, 255, 0.9);
+                cursor: pointer;
+                font-size: 0.875rem;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+    
+            .language-toggle:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateY(-2px);
+            }
+    
+            .logout-btn {
+                padding: 0.75rem 1.5rem;
+                border: 1px solid rgba(255, 82, 82, 0.5);
+                border-radius: 12px;
+                background: rgba(255, 82, 82, 0.1);
+                color: rgba(255, 255, 255, 0.9);
+                cursor: pointer;
+                font-size: 0.875rem;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+    
+            .logout-btn:hover {
+                background: rgba(255, 82, 82, 0.2);
+                transform: translateY(-2px);
+            }
+    
+            .nav-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 1rem 2rem;
+                border-radius: 16px;
+                cursor: pointer;
+                transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                position: relative;
+                background: transparent;
+                border: none;
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 0.875rem;
+                font-weight: 500;
+                letter-spacing: 0.025em;
+                overflow: hidden;
+            }
+    
+            .nav-tab::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+                transition: left 0.6s ease;
+            }
+    
+            [dir="rtl"] .nav-tab::before {
+                left: 100%;
+            }
+    
+            .nav-tab:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: rgba(255, 255, 255, 0.9);
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+            }
+    
+            .nav-tab:hover::before {
+                left: 100%;
+            }
+    
+            [dir="rtl"] .nav-tab:hover::before {
+                left: -100%;
+            }
+    
+            .nav-tab.active {
+                background: rgba(255, 255, 255, 0.12);
+                color: rgba(255, 255, 255, 1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transform: translateY(-2px);
+            }
+    
+            .nav-tab.active::after {
+                content: '';
+                position: absolute;
+                bottom: -1px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80%;
+                height: 3px;
+                background: linear-gradient(90deg, #8B5CF6, #A855F7, #C084FC);
+                border-radius: 2px;
+                animation: activeGlow 2s ease-in-out infinite alternate;
+            }
+    
+            @keyframes activeGlow {
+                0% { 
+                    box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+                    opacity: 0.8;
+                }
+                100% { 
+                    box-shadow: 0 0 16px rgba(139, 92, 246, 0.8);
+                    opacity: 1;
+                }
+            }
+    
+            .nav-icon {
+                width: 28px;
+                height: 28px;
+                transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            }
+    
+            .nav-tab:hover .nav-icon {
+                transform: scale(1.15) rotate(5deg);
+                filter: drop-shadow(0 6px 12px rgba(255, 255, 255, 0.2));
+            }
+    
+            .nav-tab.active .nav-icon {
+                transform: scale(1.2) rotate(-2deg);
+                filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.4));
+                animation: iconPulse 3s ease-in-out infinite;
+            }
+    
+            @keyframes iconPulse {
+                0%, 100% { 
+                    transform: scale(1.2) rotate(-2deg);
+                    filter: drop-shadow(0 8px 16px rgba(139, 92, 246, 0.4));
+                }
+                50% { 
+                    transform: scale(1.25) rotate(2deg);
+                    filter: drop-shadow(0 10px 20px rgba(139, 92, 246, 0.6));
+                }
+            }
+    
+            .main-content {
+                flex: 1;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 3rem 2rem;
+                width: 100%;
+            }
+    
+            .tab-content {
+                display: none;
+                animation: fadeIn 0.5s ease-out;
+            }
+    
+            .tab-content.active {
+                display: block;
+            }
+    
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px) scale(0.98);
+                    filter: blur(2px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                    filter: blur(0);
+                }
+            }
+    
+            .content-card {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(40px);
+                -webkit-backdrop-filter: blur(40px);
+                border-radius: 24px;
+                padding: 2.5rem;
+                box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+    
+            .chat-container {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                min-height: 500px;
+            }
+    
+            .chat-header {
+                text-align: center;
+                color: rgba(255, 255, 255, 0.9);
+            }
+    
+            .chat-header h1 {
+                font-size: 2rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+    
+            .chat-header p {
+                font-size: 1.1rem;
+                opacity: 0.8;
+            }
+    
+            .chat-messages {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+                max-height: 400px;
+                overflow-y: auto;
+            }
+    
+            .message {
+                padding: 1rem 1.5rem;
+                border-radius: 16px;
+                max-width: 70%;
+                animation: messageSlide 0.3s ease-out;
+                word-wrap: break-word;
+            }
+    
+            @keyframes messageSlide {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px) scale(0.95);
+                    filter: blur(1px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                    filter: blur(0);
+                }
+            }
+    
+            .message.user {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                align-self: flex-end;
+                color: rgba(255, 255, 255, 0.95);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+    
+            [dir="rtl"] .message.user {
+                align-self: flex-start;
+            }
+    
+            .message.assistant {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                align-self: flex-start;
+                color: rgba(255, 255, 255, 0.9);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+    
+            [dir="rtl"] .message.assistant {
+                align-self: flex-end;
+            }
+    
+            .chat-input {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+            }
+    
+            .chat-input input {
+                flex: 1;
+                padding: 1rem 1.5rem;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 1rem;
+                outline: none;
+                transition: all 0.3s ease;
+                direction: inherit;
+            }
+    
+            .chat-input input::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+    
+            .chat-input input:focus {
+                border-color: rgba(255, 255, 255, 0.5);
+                background: rgba(255, 255, 255, 0.2);
+            }
+    
+            .send-btn {
+                padding: 1rem;
+                border: none;
+                border-radius: 16px;
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(168, 85, 247, 0.3));
+                color: rgba(255, 255, 255, 0.9);
+                cursor: pointer;
+                transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+    
+            .send-btn::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+                transition: all 0.6s ease;
+                transform: translate(-50%, -50%);
+            }
+    
+            .send-btn:hover {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(168, 85, 247, 0.5));
+                transform: translateY(-4px) rotate(5deg) scale(1.05);
+                box-shadow: 0 12px 32px rgba(139, 92, 246, 0.3);
+            }
+    
+            .send-btn:hover::before {
+                width: 100%;
+                height: 100%;
+            }
+    
+            .send-btn:active {
+                transform: translateY(-2px) rotate(0deg) scale(1.02);
+                transition: all 0.2s ease;
+            }
+    
+            .profile-form {
+                display: grid;
+                gap: 2rem;
+            }
+    
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+    
+            .form-group label {
+                color: rgba(255, 255, 255, 0.9);
+                font-weight: 500;
+                font-size: 0.9rem;
+            }
+    
+            .form-group input {
+                padding: 1rem 1.5rem;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 1rem;
+                outline: none;
+                transition: all 0.3s ease;
+                direction: inherit;
+            }
+    
+            .form-group input:focus {
+                border-color: rgba(255, 255, 255, 0.5);
+                background: rgba(255, 255, 255, 0.2);
+            }
+    
+            .documents-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 2rem;
+                color: rgba(255, 255, 255, 0.9);
+            }
+    
+            .view-toggle {
+                display: flex;
+                gap: 0.5rem;
+                background: rgba(255, 255, 255, 0.1);
+                padding: 0.25rem;
+                border-radius: 12px;
+            }
+    
+            .view-btn {
+                padding: 0.5rem 1rem;
+                border: none;
+                border-radius: 8px;
+                background: transparent;
+                color: rgba(255, 255, 255, 0.7);
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+    
+            .view-btn.active {
+                background: rgba(255, 255, 255, 0.25);
+                color: rgba(255, 255, 255, 0.9);
+            }
+    
+            .documents-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+    
+            .documents-list {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+            }
+    
+            .document-item {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 1.5rem;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                cursor: pointer;
+                color: rgba(255, 255, 255, 0.9);
+                position: relative;
+                overflow: hidden;
+            }
+    
+            .document-item::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+                transition: left 0.8s ease;
+            }
+    
+            [dir="rtl"] .document-item::before {
+                left: 100%;
+            }
+    
+            .document-item:hover {
+                background: rgba(255, 255, 255, 0.12);
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 92, 246, 0.2);
+                border-color: rgba(255, 255, 255, 0.15);
+            }
+    
+            .document-item:hover::before {
+                left: 100%;
+            }
+    
+            [dir="rtl"] .document-item:hover::before {
+                left: -100%;
+            }
+    
+            .document-title {
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+            }
+    
+            .document-meta {
+                font-size: 0.875rem;
+                opacity: 0.8;
+            }
+    
+            @media (max-width: 768px) {
+                .nav-container {
+                    flex-direction: column;
+                    gap: 1rem;
+                    padding: 0 1rem;
+                }
+    
+                .nav-left {
+                    gap: 1rem;
+                }
+    
+                .nav-tabs {
+                    gap: 1rem;
+                }
+    
+                .nav-tab {
+                    padding: 0.75rem 1rem;
+                    font-size: 0.75rem;
+                }
+    
+                .main-content {
+                    padding: 2rem 1rem;
+                }
+    
+                .content-card {
+                    padding: 2rem;
+                }
+    
+                .documents-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"/>
+                                <path d="M19 14L19.5 16.5L22 17L19.5 17.5L19 20L18.5 17.5L16 17L18.5 16.5L19 14Z"/>
+                                <path d="M5 14L5.5 16.5L8 17L5.5 17.5L5 20L4.5 17.5L2 17L4.5 16.5L5 14Z"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">KAMiNE</span>
+                    </div>
+                    
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" data-tab="chat">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"/>
+                            </svg>
+                            <span class="nav-text">AI Chat</span>
+                        </button>
+                        
+                        <button class="nav-tab" data-tab="profile">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="5" stroke-width="1.5"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 21a8 8 0 00-16 0"/>
+                            </svg>
+                            <span class="nav-text">Profile</span>
+                        </button>
+                        
+                        <button class="nav-tab" data-tab="documents">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 3v6h6"/>
+                            </svg>
+                            <span class="nav-text">Documents</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <button class="language-toggle" onclick="toggleLanguage()">
+                        <span class="lang-text">العربية</span>
+                    </button>
+                    
+                    <button class="logout-btn" onclick="logout()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        <span class="logout-text">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    
+        <main class="main-content">
+            <div id="chat" class="tab-content active">
+                <div class="content-card">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h1 class="chat-title">AI Assistant</h1>
+                            <p class="chat-subtitle">Ask me anything, I'm here to help!</p>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message assistant">
+                                <span class="welcome-message">Hello! I'm your AI assistant. How can I help you today?</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message..." id="messageInput">
+                            <button class="send-btn" onclick="sendMessage()">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div id="profile" class="tab-content">
+                <div class="content-card">
+                    <h1 style="color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem; font-size: 2rem; font-weight: 600;" class="profile-title">Profile Settings</h1>
+                    <form class="profile-form">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label-name">Full Name</label>
+                            <input type="text" id="fullName" value="Karem Gamal" placeholder="Enter your full name" class="form-placeholder-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label-email">Email Address</label>
+                            <input type="email" id="email" value="karemgamal9903200@gmail.com" placeholder="Enter your email" class="form-placeholder-email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label-phone">Phone Number</label>
+                            <input type="tel" id="phone" value="01017733657" placeholder="Enter your phone number" class="form-placeholder-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="company" class="form-label-company">Company</label>
+                            <input type="text" id="company" value="Tech Solutions Inc." placeholder="Enter your company" class="form-placeholder-company">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio" class="form-label-bio">Bio</label>
+                            <input type="text" id="bio" value="Software developer passionate about creating innovative solutions." placeholder="Tell us about yourself" class="form-placeholder-bio">
+                        </div>
+                    </form>
+                </div>
+            </div>
+    
+            <div id="documents" class="tab-content">
+                <div class="content-card">
+                    <div class="documents-header">
+                        <h1 style="font-size: 2rem; font-weight: 600;" class="documents-title">My Documents</h1>
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="toggleView('grid')" class="view-grid-btn">Grid</button>
+                            <button class="view-btn" onclick="toggleView('list')" class="view-list-btn">List</button>
+                        </div>
+                    </div>
+                    
+                    <div class="documents-grid" id="documentsGrid">
+                        <div class="document-item">
+                            <div class="document-title">Project Proposal.pdf</div>
+                            <div class="document-meta doc-meta-1">Modified 2 hours ago • 2.4 MB</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Meeting Notes.docx</div>
+                            <div class="document-meta doc-meta-2">Modified yesterday • 1.1 MB</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Budget Analysis.xlsx</div>
+                            <div class="document-meta doc-meta-3">Modified 3 days ago • 876 KB</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Design Mockups.sketch</div>
+                            <div class="document-meta doc-meta-4">Modified 1 week ago • 5.2 MB</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">User Research.pdf</div>
+                            <div class="document-meta doc-meta-5">Modified 2 weeks ago • 3.1 MB</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Technical Specs.md</div>
+                            <div class="document-meta doc-meta-6">Modified 1 month ago • 245 KB</div>
+                        </div>
+                    </div>
+    
+                    <div class="documents-list" id="documentsList">
+                        <div class="document-item">
+                            <div class="document-title">Project Proposal.pdf</div>
+                            <div class="document-meta doc-meta-1-list">Modified 2 hours ago • 2.4 MB • PDF Document</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Meeting Notes.docx</div>
+                            <div class="document-meta doc-meta-2-list">Modified yesterday • 1.1 MB • Word Document</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Budget Analysis.xlsx</div>
+                            <div class="document-meta doc-meta-3-list">Modified 3 days ago • 876 KB • Excel Spreadsheet</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Design Mockups.sketch</div>
+                            <div class="document-meta doc-meta-4-list">Modified 1 week ago • 5.2 MB • Sketch File</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">User Research.pdf</div>
+                            <div class="document-meta doc-meta-5-list">Modified 2 weeks ago • 3.1 MB • PDF Document</div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-title">Technical Specs.md</div>
+                            <div class="document-meta doc-meta-6-list">Modified 1 month ago • 245 KB • Markdown File</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    
+        <script>
+            // Translation object
+            const translations = {
+                en: {
+                    'logo-text': 'TechFlow',
+                    'nav-text': {
+                        'chat': 'AI Chat',
+                        'profile': 'Profile',
+                        'documents': 'Documents'
+                    },
+                    'lang-text': 'العربية',
+                    'logout-text': 'Logout',
+                    'chat-title': 'AI Assistant',
+                    'chat-subtitle': 'Ask me anything, I\'m here to help!',
+                    'welcome-message': 'Hello! I\'m your AI assistant. How can I help you today?',
+                    'messageInput': 'Type your message...',
+                    'profile-title': 'Profile Settings',
+                    'form-label-name': 'Full Name',
+                    'form-label-email': 'Email Address',
+                    'form-label-phone': 'Phone Number',
+                    'form-label-company': 'Company',
+                    'form-label-bio': 'Bio',
+                    'form-placeholder-name': 'Enter your full name',
+                    'form-placeholder-email': 'Enter your email',
+                    'form-placeholder-phone': 'Enter your phone number',
+                    'form-placeholder-company': 'Enter your company',
+                    'form-placeholder-bio': 'Tell us about yourself',
+                    'documents-title': 'My Documents',
+                    'view-grid-btn': 'Grid',
+                    'view-list-btn': 'List',
+                    'doc-meta-1': 'Modified 2 hours ago • 2.4 MB',
+                    'doc-meta-2': 'Modified yesterday • 1.1 MB',
+                    'doc-meta-3': 'Modified 3 days ago • 876 KB',
+                    'doc-meta-4': 'Modified 1 week ago • 5.2 MB',
+                    'doc-meta-5': 'Modified 2 weeks ago • 3.1 MB',
+                    'doc-meta-6': 'Modified 1 month ago • 245 KB',
+                    'doc-meta-1-list': 'Modified 2 hours ago • 2.4 MB • PDF Document',
+                    'doc-meta-2-list': 'Modified yesterday • 1.1 MB • Word Document',
+                    'doc-meta-3-list': 'Modified 3 days ago • 876 KB • Excel Spreadsheet',
+                    'doc-meta-4-list': 'Modified 1 week ago • 5.2 MB • Sketch File',
+                    'doc-meta-5-list': 'Modified 2 weeks ago • 3.1 MB • PDF Document',
+                    'doc-meta-6-list': 'Modified 1 month ago • 245 KB • Markdown File'
+                },
+                ar: {
+                    'logo-text': 'كاميني',
+                    'nav-text': {
+                        'chat': 'الدردشة الذكية',
+                        'profile': 'الملف الشخصي',
+                        'documents': 'المستندات'
+                    },
+                    'lang-text': 'English',
+                    'logout-text': 'تسجيل خروج',
+                    'chat-title': 'المساعد الذكي',
+                    'chat-subtitle': 'اسألني أي شيء، أنا هنا لمساعدتك!',
+                    'welcome-message': 'مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟',
+                    'messageInput': 'اكتب رسالتك...',
+                    'profile-title': 'إعدادات الملف الشخصي',
+                    'form-label-name': 'الاسم الكامل',
+                    'form-label-email': 'عنوان البريد الإلكتروني',
+                    'form-label-phone': 'رقم الهاتف',
+                    'form-label-company': 'الشركة',
+                    'form-label-bio': 'النبذة الشخصية',
+                    'form-placeholder-name': 'أدخل اسمك الكامل',
+                    'form-placeholder-email': 'أدخل بريدك الإلكتروني',
+                    'form-placeholder-phone': 'أدخل رقم هاتفك',
+                    'form-placeholder-company': 'أدخل اسم شركتك',
+                    'form-placeholder-bio': 'أخبرنا عن نفسك',
+                    'documents-title': 'مستنداتي',
+                    'view-grid-btn': 'شبكة',
+                    'view-list-btn': 'قائمة',
+                    'doc-meta-1': 'تم التعديل قبل ساعتين • 2.4 ميجا',
+                    'doc-meta-2': 'تم التعديل بالأمس • 1.1 ميجا',
+                    'doc-meta-3': 'تم التعديل قبل 3 أيام • 876 كيلو',
+                    'doc-meta-4': 'تم التعديل قبل أسبوع • 5.2 ميجا',
+                    'doc-meta-5': 'تم التعديل قبل أسبوعين • 3.1 ميجا',
+                    'doc-meta-6': 'تم التعديل قبل شهر • 245 كيلو',
+                    'doc-meta-1-list': 'تم التعديل قبل ساعتين • 2.4 ميجا • مستند PDF',
+                    'doc-meta-2-list': 'تم التعديل بالأمس • 1.1 ميجا • مستند وورد',
+                    'doc-meta-3-list': 'تم التعديل قبل 3 أيام • 876 كيلو • جدول إكسل',
+                    'doc-meta-4-list': 'تم التعديل قبل أسبوع • 5.2 ميجا • ملف سكيتش',
+                    'doc-meta-5-list': 'تم التعديل قبل أسبوعين • 3.1 ميجا • مستند PDF',
+                    'doc-meta-6-list': 'تم التعديل قبل شهر • 245 كيلو • ملف ماركداون'
+                }
+            };
+    
+            let currentLanguage = 'en';
+    
+            // Initialize the app
+            document.addEventListener('DOMContentLoaded', function() {
+                setupEventListeners();
+            });
+    
+            function setupEventListeners() {
+                // Tab switching functionality
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        const targetTab = this.dataset.tab;
+                        switchTab(targetTab);
+                    });
+                });
+    
+                // Enter key support for chat
+                const messageInput = document.getElementById('messageInput');
+                if (messageInput) {
+                    messageInput.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            sendMessage();
+                        }
+                    });
+                }
+    
+                // Document items click feedback
+                document.querySelectorAll('.document-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        this.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            this.style.transform = 'translateY(-4px)';
+                        }, 150);
+                    });
+                });
+            }
+    
+            function switchTab(targetTab) {
+                // Update active states
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Activate the clicked tab and content
+                document.querySelector(`[data-tab="${targetTab}"]`).classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            }
+    
+            function toggleLanguage() {
+                currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+                const html = document.documentElement;
+                
+                if (currentLanguage === 'ar') {
+                    html.setAttribute('dir', 'rtl');
+                    html.setAttribute('lang', 'ar');
+                } else {
+                    html.setAttribute('dir', 'ltr');
+                    html.setAttribute('lang', 'en');
+                }
+                
+                updateTexts();
+            }
+    
+            function updateTexts() {
+                const texts = translations[currentLanguage];
+                
+                // Update logo
+                const logoText = document.querySelector('.logo-text');
+                if (logoText) logoText.textContent = texts['logo-text'];
+                
+                // Update navigation texts
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    const tabType = tab.dataset.tab;
+                    const navTextElement = tab.querySelector('.nav-text');
+                    if (navTextElement && texts['nav-text'][tabType]) {
+                        navTextElement.textContent = texts['nav-text'][tabType];
+                    }
+                });
+                
+                // Update language toggle
+                const langText = document.querySelector('.lang-text');
+                if (langText) langText.textContent = texts['lang-text'];
+                
+                // Update logout button
+                const logoutText = document.querySelector('.logout-text');
+                if (logoutText) logoutText.textContent = texts['logout-text'];
+                
+                // Update chat section
+                const chatTitle = document.querySelector('.chat-title');
+                if (chatTitle) chatTitle.textContent = texts['chat-title'];
+                
+                const chatSubtitle = document.querySelector('.chat-subtitle');
+                if (chatSubtitle) chatSubtitle.textContent = texts['chat-subtitle'];
+                
+                const welcomeMessage = document.querySelector('.welcome-message');
+                if (welcomeMessage) welcomeMessage.textContent = texts['welcome-message'];
+                
+                const messageInput = document.getElementById('messageInput');
+                if (messageInput) messageInput.placeholder = texts['messageInput'];
+                
+                // Update profile section
+                const profileTitle = document.querySelector('.profile-title');
+                if (profileTitle) profileTitle.textContent = texts['profile-title'];
+                
+                // Update form labels and placeholders
+                const formElements = [
+                    'form-label-name', 'form-label-email', 'form-label-phone', 
+                    'form-label-company', 'form-label-bio'
+                ];
+                
+                formElements.forEach(elementClass => {
+                    const element = document.querySelector(`.${elementClass}`);
+                    if (element) element.textContent = texts[elementClass];
+                });
+                
+                const placeholderElements = [
+                    'form-placeholder-name', 'form-placeholder-email', 'form-placeholder-phone',
+                    'form-placeholder-company', 'form-placeholder-bio'
+                ];
+                
+                placeholderElements.forEach(elementClass => {
+                    const element = document.querySelector(`.${elementClass}`);
+                    if (element) element.placeholder = texts[elementClass];
+                });
+                
+                // Update documents section
+                const documentsTitle = document.querySelector('.documents-title');
+                if (documentsTitle) documentsTitle.textContent = texts['documents-title'];
+                
+                const viewGridBtn = document.querySelector('.view-grid-btn');
+                if (viewGridBtn) viewGridBtn.textContent = texts['view-grid-btn'];
+                
+                const viewListBtn = document.querySelector('.view-list-btn');
+                if (viewListBtn) viewListBtn.textContent = texts['view-list-btn'];
+                
+                // Update document metadata
+                for (let i = 1; i <= 6; i++) {
+                    const docMeta = document.querySelector(`.doc-meta-${i}`);
+                    if (docMeta) docMeta.textContent = texts[`doc-meta-${i}`];
+                    
+                    const docMetaList = document.querySelector(`.doc-meta-${i}-list`);
+                    if (docMetaList) docMetaList.textContent = texts[`doc-meta-${i}-list`];
+                }
+            }
+    
+            // Chat functionality
+            function sendMessage() {
+                const input = document.getElementById('messageInput');
+                const messagesContainer = document.getElementById('chatMessages');
+                
+                if (input.value.trim()) {
+                    // Add user message
+                    const userMessage = document.createElement('div');
+                    userMessage.className = 'message user';
+                    userMessage.textContent = input.value;
+                    messagesContainer.appendChild(userMessage);
+                    
+                    // Clear input
+                    const messageText = input.value;
+                    input.value = '';
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        const aiMessage = document.createElement('div');
+                        aiMessage.className = 'message assistant';
+                        
+                        if (currentLanguage === 'ar') {
+                            aiMessage.textContent = `فهمت أنك قلت: "${messageText}". كيف يمكنني مساعدتك أكثر في هذا الأمر؟`;
+                        } else {
+                            aiMessage.textContent = `I understand you said: "${messageText}". How can I help you further with this?`;
+                        }
+                        
+                        messagesContainer.appendChild(aiMessage);
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }, 1000);
+                    
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }
+    
+            // Documents view toggle
+            function toggleView(view) {
+                const gridView = document.getElementById('documentsGrid');
+                const listView = document.getElementById('documentsList');
+                const buttons = document.querySelectorAll('.view-btn');
+                
+                buttons.forEach(btn => btn.classList.remove('active'));
+                
+                if (view === 'grid') {
+                    gridView.style.display = 'grid';
+                    listView.style.display = 'none';
+                    document.querySelector('.view-grid-btn').classList.add('active');
+                } else {
+                    gridView.style.display = 'none';
+                    listView.style.display = 'flex';
+                    document.querySelector('.view-list-btn').classList.add('active');
+                }
+            }
+    
+            // Logout functionality
+            function logout() {
+                if (currentLanguage === 'ar') {
+                    if (confirm('هل أنت متأكد من رغبتك في تسجيل الخروج؟')) {
+                        alert('تم تسجيل الخروج بنجاح!');
+                        // Here you would redirect to login page or clear session
+                    }
+                } else {
+                    if (confirm('Are you sure you want to logout?')) {
+                        alert('Logged out successfully!');
+                        // Here you would redirect to login page or clear session
+                    }
+                }
+            }
+        </script>
+    </body>
+    </html> 
+</body>
+</html>
